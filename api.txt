@@ -3,9 +3,9 @@ environment:
 executables:
   lower_bound
 package:lower_bound/lower_bound.dart:
-  validatePackageLowerBounds (function: Future<LowerBoundValidationResult> Function({bool allowLocalSiblings, Directory? baseTempDir, StringSink? errSink, bool keepTemp, required String packagePath, Version? sdkOverride, List<String> targets}))
+  validatePackageLowerBounds (function: Future<LowerBoundValidationResult> Function({bool allowLocalSiblings = false, Directory? baseTempDir, StringSink? errSink, bool keepTemp = false, required String packagePath, Version? sdkOverride, List<String> targets = ['lib', 'bin']}))
   DependencyFloor (class extends Object):
-    new (const constructor: DependencyFloor Function({required VersionConstraint declaredConstraint, bool isLocalPathOverride, bool isNonHosted, String? localPath, String? localVersion, required Version? lowerBound, required String name}))
+    new (const constructor: DependencyFloor Function({required VersionConstraint declaredConstraint, bool isLocalPathOverride = false, bool isNonHosted = false, String? localPath, String? localVersion, required Version? lowerBound, required String name}))
     declaredConstraint (getter: VersionConstraint)
     isLocalPathOverride (getter: bool)
     isNonHosted (getter: bool)
@@ -27,7 +27,7 @@ package:lower_bound/lower_bound.dart:
     toJson (method: Map<String, Object?> Function())
     toString (method: String Function())
   LowerBoundValidationResult (class extends Object):
-    new (const constructor: LowerBoundValidationResult Function({required bool analyzeSuccess, required List<DependencyFloor> dependencies, List<LowerBoundDiagnostic> diagnostics, required Version minSdk, required String packageName, required String packagePath, String? pubGetError, required bool pubGetSuccess, required Map<String, Version> resolvedVersions, List<String> warnings}))
+    new (const constructor: LowerBoundValidationResult Function({required bool analyzeSuccess, required List<DependencyFloor> dependencies, List<LowerBoundDiagnostic> diagnostics = [], required Version minSdk, required String packageName, required String packagePath, String? pubGetError, required bool pubGetSuccess, required Map<String, Version> resolvedVersions, List<String> warnings = []}))
     analyzeSuccess (getter: bool)
     analyzerErrors (getter: List<String>)
     analyzerWarnings (getter: List<String>)
@@ -54,7 +54,7 @@ dart:core:
   int (referenced)
 dart:io:
   Directory (referenced)
-package:pub_semver/src/version.dart:
+package:pub_semver/src/version.dart (^2.1.5):
   Version (referenced)
-package:pub_semver/src/version_constraint.dart:
+package:pub_semver/src/version_constraint.dart (^2.1.5):
   VersionConstraint (referenced)
